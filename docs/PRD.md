@@ -34,10 +34,12 @@ A DuoLingo-style language learning app for **Luganda** (Oluganda), the most wide
 |------|-------------|
 | Multiple Choice | Pick the correct translation |
 | Translation | Type the Luganda/English translation |
-| Listening | Hear a word/phrase, select what you heard |
 | Matching | Match Luganda words to English meanings |
 | Fill in the Blank | Complete a sentence with the right word |
 | Flashcard | Flip card to reveal meaning (review) |
+| Noun Class Agreement | Pick the correct class prefix for a noun |
+
+> **Audio/listening exercises deferred** — Luganda audio data is scarce and unreliable. Saved for a later build.
 
 ### 3.3 Gamification
 - **XP** earned per lesson (10 XP base + bonus for perfect scores)
@@ -54,21 +56,20 @@ A DuoLingo-style language learning app for **Luganda** (Oluganda), the most wide
 ### 3.5 User Profile
 - Display name, avatar (emoji picker)
 - Stats: total XP, streak, words learned, lessons completed
-- Settings: daily goal, sound on/off, reset progress
+- Settings: daily goal, reset progress
 
 ### 3.6 Phrasebook
 - Searchable dictionary of all learned words/phrases
 - Filter by unit/category
-- Audio pronunciation (TTS or recorded)
+- Noun class labels and plural forms displayed
 
 ## 4. User Roles
 
 | Role | Description | Permissions |
 |------|-------------|-------------|
-| **Learner** | End user learning Luganda | Take lessons, earn XP, manage own profile |
-| **Admin** | Content creator / maintainer | CRUD on units, lessons, vocabulary, exercises |
+| **Learner** | Single user (the owner) | Full access to all features |
 
-For v1, admin functionality can be handled via direct database seeding/scripts rather than a full admin UI.
+**No authentication in v1.** The app is a personal learning tool accessed only by the owner. No personal info is collected. No login, no signup, no JWT. A single implicit user profile is used.
 
 ## 5. Technical Requirements
 
@@ -76,9 +77,16 @@ For v1, admin functionality can be handled via direct database seeding/scripts r
 - **Frontend:** React 18 + Vite + TypeScript, Tailwind CSS, React Router
 - **Backend:** Node.js + Express + TypeScript
 - **Database:** PostgreSQL with Prisma ORM
-- **Auth:** JWT-based (email/password), httpOnly cookies
+- **Auth:** None (single-user, no login required)
 - **PWA:** Service worker for offline shell, manifest for installability
 - **Deployment:** Docker-ready, environment-based config
+
+### 5.2 Design System — Ugandan Flag Colors
+- **Red** `#D90000` — primary actions, headers, XP accents
+- **Black** `#000000` — text, borders, dark surfaces
+- **Yellow** `#FCDC04` — highlights, streaks, rewards, CTAs
+- **White** `#FFFFFF` — backgrounds, cards, clean surfaces
+- **Grey** `#9E9E9E` / `#F5F5F5` — secondary text, dividers, disabled states
 
 ### 5.2 Platforms
 - Mobile-first responsive design (320px–768px primary)
