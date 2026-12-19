@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  LEARNER
+  ADMIN
+}
+
+enum LessonType {
+  STANDARD
+  UNIT_TEST
+  REVIEW
+}
+
+enum ExerciseType {
+  MULTIPLE_CHOICE
+  TRANSLATE_TO_LUGANDA
+  TRANSLATE_TO_ENGLISH
+  LISTENING
+  MATCHING
+  FILL_BLANK
+  FLASHCARD
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  passwordHash  String
+  displayName   String
+  avatarEmoji   String   @default("😀")
+  dailyGoalXp   Int      @default(20)
+  soundEnabled  Boolean  @default(true)
+  role          Role     @default(LEARNER)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  progress          UserProgress[]
+  wordProgress      UserWord[]
+  exerciseAttempts  UserExercise[]
+  streak            Streak?
+}
+
+model Streak {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentStreak   Int       @default(0)
+  longestStreak   Int       @default(0)
+  lastPracticeDate DateTime?
+  totalXp         Int       @default(0)
+}
+
+model Unit {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  slug        String   @unique
+  order       Int
+  iconEmoji   String   @default("📚")
+  colorHex    String   @default("#4CAF50")
+  createdAt   DateTime @default(now())
+
+  lessons     Lesson[]
+  words       Word[]
+  progress    UserProgress[]
+}
+
+model Lesson {
+  id          String     @id @default(cuid())
+  unitId      String
+  unit        Unit       @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String     @unique
+  order       Int
+  xpReward    Int        @default(10)
+  lessonType  LessonType @default(STANDARD)
+  createdAt   DateTime   @default(now())
+
+  exercises   Exercise[]
+  progress    UserProgress[]
+}
+
+model Word {
+  id              String   @id @default(cuid())
+  unitId          String
+  unit            Unit     @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  luganda         String
+  english         String
+  partOfSpeech    String?
+  nounClass       String?
+  audioUrl        String?
+  exampleSentence String?
+  createdAt       DateTime @default(now())
+
+  exercises       ExerciseWord[]
+  userProgress    UserWord[]
+}
+
+model Exercise {
+  id        String       @id @default(cuid())
+  lessonId  String
+  lesson    Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  type      ExerciseType
+  prompt    String
+  order     Int
+  createdAt DateTime     @default(now())
+
+  words     ExerciseWord[]
+  options   ExerciseOption[]
+  attempts  UserExercise[]
+}
+
+model ExerciseWord {
+  exerciseId String
+  wordId     String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  word       Word     @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@id([exerciseId, wordId])
+}
+
+model ExerciseOption {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  text       String
+  isCorrect  Boolean  @default(false)
+  order      Int
+}
+
+model UserProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unitId      String
+  unit        Unit      @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  lessonId    String?
+  lesson      Lesson?   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean   @default(false)
+  score       Int?
+  xpEarned    Int       @default(0)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([userId, lessonId])
+}
+
+model UserWord {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wordId        String
+  word          Word      @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  strength      Int       @default(0)
+  lastReviewed  DateTime?
+  nextReview    DateTime?
+  reviewCount   Int       @default(0)
+  correctCount  Int       @default(0)
+  incorrectCount Int      @default(0)
+  createdAt     DateTime  @default(now())
+
+  @@unique([userId, wordId])
+}
+
+model UserExercise {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  isCorrect  Boolean
+  response   String?
+  createdAt  DateTime @default(now())
+}
