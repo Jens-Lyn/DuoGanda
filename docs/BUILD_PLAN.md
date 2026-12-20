@@ -16,7 +16,7 @@ The build is broken into **8 phases**, each delivering working software. Every p
 1. Initialize monorepo structure (`client/` + `server/` + `shared/`)
 2. Set up Vite + React + TypeScript in `client/`
 3. Set up Express + TypeScript in `server/`
-4. Configure Tailwind CSS
+4. Configure Tailwind CSS with **Ugandan flag color theme** (red/black/yellow/white/grey)
 5. Set up Prisma with PostgreSQL (Docker Compose for local DB)
 6. Configure ESLint + Prettier
 7. Set up GitHub Actions CI (lint, typecheck, test)
@@ -28,51 +28,24 @@ The build is broken into **8 phases**, each delivering working software. Every p
 - CI green on first PR
 
 ### Verification
-- [ ] Client renders "Hello DuoGanda" at `localhost:5173`
+- [ ] Client renders "Hello DuoGanda" at `localhost:5173` with Ugandan flag colors
 - [ ] Server responds at `localhost:3001/api/v1/health`
 - [ ] Database migration runs clean
 - [ ] CI passes on PR
 
 ---
 
-## Phase 1: Auth & User Foundation
+## Phase 1: Learning Path (Units & Lessons)
 
-**Goal:** Users can sign up, log in, and log out. JWT sessions work.
-
-### Tasks
-1. Prisma schema: `User`, `Streak` models
-2. Auth routes: `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`
-3. Password hashing with bcrypt
-4. JWT sign/verify middleware
-5. React: Auth context, login/signup forms
-6. Protected route wrapper
-7. Logout flow
-
-### Deliverable
-- User can create account with email/password
-- User stays logged in across page refreshes
-- Protected routes redirect to login
-
-### Verification
-- [ ] Sign up with new email → redirects to app
-- [ ] Log out → redirects to login
-- [ ] Log in with same credentials → back in
-- [ ] Refresh page while logged in → stays logged in
-- [ ] Access protected route while logged out → redirected
-
----
-
-## Phase 2: Learning Path (Units & Lessons)
-
-**Goal:** Users see the learning path with units and lessons. Content is seeded.
+**Goal:** Users see the learning path with units and lessons. Content is seeded. No auth — single user.
 
 ### Tasks
-1. Prisma schema: `Unit`, `Lesson`, `Word` models
-2. Seed script with Unit 1 "Greetings" content (3 lessons, ~10 words)
-3. API: `GET /api/v1/units` (with user progress), `GET /api/v1/units/:slug/lessons`
+1. Prisma schema: `Unit`, `Lesson`, `Word` models (simplified — no User model needed yet)
+2. Seed script with Unit 1 "Greetings" content (3 lessons, ~10 words from the dictionaries)
+3. API: `GET /api/v1/units` (with progress), `GET /api/v1/units/:slug/lessons`
 4. React: Learn path screen (mobile + desktop layouts)
 5. React: Unit header, lesson nodes (locked/available/completed states)
-6. Progress calculation logic
+6. Progress calculation logic (single-user, stored in DB)
 
 ### Deliverable
 - Learn tab shows visual path with Unit 1
@@ -87,16 +60,16 @@ The build is broken into **8 phases**, each delivering working software. Every p
 
 ---
 
-## Phase 3: Exercise Engine
+## Phase 2: Exercise Engine
 
 **Goal:** Users can complete a full lesson with multiple exercise types.
 
 ### Tasks
 1. Prisma schema: `Exercise`, `ExerciseOption`, `ExerciseWord` models
-2. Seed exercises for Unit 1 Lesson 1
+2. Seed exercises for Unit 1 Lesson 1 (MC, translation, matching, noun class)
 3. API: `GET /api/v1/lessons/:slug/exercises`, `POST /api/v1/exercises/:id/attempt`
 4. React: Lesson player component (progress bar, hearts, exercise renderer)
-5. Exercise types: Multiple Choice, Translation (text input), Matching
+5. Exercise types: Multiple Choice, Translation (text input), Matching, Noun Class Agreement
 6. Answer checking logic (client + server validation)
 7. Lesson complete screen with XP earned
 
@@ -111,20 +84,20 @@ The build is broken into **8 phases**, each delivering working software. Every p
 - [ ] Wrong answer → lose heart, see correct answer
 - [ ] Correct answer → green feedback, advance
 - [ ] Progress bar updates correctly
-- [ ] XP added to user total
+- [ ] XP added to total
 - [ ] Lesson marked complete in DB
 
 ---
 
-## Phase 4: Progress & Gamification
+## Phase 3: Progress & Gamification
 
 **Goal:** XP, streaks, and levels are tracked and displayed.
 
 ### Tasks
-1. Prisma schema: `UserProgress`, `UserExercise` models
+1. Prisma schema: `UserProgress`, `UserExercise`, `Streak` models (single-user)
 2. Streak calculation logic (daily check-in)
 3. Level system (XP thresholds)
-4. API: `GET /api/v1/users/me/stats`
+4. API: `GET /api/v1/stats`
 5. React: Profile screen with stats
 6. React: Streak flame in header
 7. React: XP gain animation on lesson complete
@@ -144,7 +117,7 @@ The build is broken into **8 phases**, each delivering working software. Every p
 
 ---
 
-## Phase 5: Spaced Repetition Review
+## Phase 4: Spaced Repetition Review
 
 **Goal:** Words are tracked with SRS, review sessions work.
 
@@ -171,38 +144,38 @@ The build is broken into **8 phases**, each delivering working software. Every p
 
 ---
 
-## Phase 6: Phrasebook
+## Phase 5: Phrasebook
 
 **Goal:** Searchable dictionary of all learned words.
 
 ### Tasks
 1. API: `GET /api/v1/words?search=&unit=&limit=` (paginated)
 2. React: Phrasebook screen with search
-3. React: Word card with audio button, strength indicator
+3. React: Word card with noun class label, plural form, strength indicator
 4. React: Filter by unit
-5. TTS integration for pronunciation (Web Speech API)
+5. **No audio** — deferred to later build
 
 ### Deliverable
 - Phrasebook lists all words from completed lessons
 - Search filters by Luganda or English
-- Tap speaker icon → hear pronunciation
+- Noun class and plural form displayed on each word
 - Filter by unit dropdown
 
 ### Verification
 - [ ] Search "webale" → shows "Thank you"
 - [ ] Search "thank" → shows "Webale"
 - [ ] Filter by "Greetings" → only greeting words
-- [ ] Audio button speaks the word
+- [ ] Noun class displayed (e.g., "Class I/II")
 - [ ] Pagination works with 20+ words
 
 ---
 
-## Phase 7: PWA & Polish
+## Phase 6: PWA & Polish
 
 **Goal:** Installable PWA, offline support, responsive refinement.
 
 ### Tasks
-1. PWA manifest (icons, theme color, display mode)
+1. PWA manifest (icons, theme color using Ugandan flag colors, display mode)
 2. Service worker for app shell caching
 3. Offline detection + banner
 4. Responsive audit (320px → 1920px)
@@ -227,14 +200,14 @@ The build is broken into **8 phases**, each delivering working software. Every p
 
 ---
 
-## Phase 8: Testing & Launch Prep
+## Phase 7: Testing & Launch Prep
 
 **Goal:** Comprehensive test coverage, production deployment ready.
 
 ### Tasks
 1. Unit tests for SRS algorithm, progress calculation, level thresholds
 2. Component tests for exercise renderer, path UI
-3. E2E tests: signup → lesson → review flow (Playwright)
+3. E2E tests: lesson → review flow (Playwright)
 4. API integration tests
 5. Docker production build
 6. Deployment documentation
@@ -261,22 +234,19 @@ The build is broken into **8 phases**, each delivering working software. Every p
 Phase 0 (Setup)
     │
     ▼
-Phase 1 (Auth) ──────────────────┐
-    │                             │
-    ▼                             │
-Phase 2 (Path) ───────────┐       │
-    │                     │       │
-    ▼                     ▼       │
-Phase 3 (Exercises) ──→ Phase 4 (Gamification)
-    │                     │       │
-    ▼                     ▼       │
-Phase 5 (SRS Review) ─────┘       │
-    │                             │
-    ▼                             │
-Phase 6 (Phrasebook) ─────────────┘
+Phase 1 (Path) ───────────┐
+    │                     │
+    ▼                     ▼
+Phase 2 (Exercises) ──→ Phase 3 (Gamification)
+    │                     │
+    ▼                     ▼
+Phase 4 (SRS Review) ─────┘
     │
     ▼
-Phase 7 (PWA) ──→ Phase 8 (Testing)
+Phase 5 (Phrasebook)
+    │
+    ▼
+Phase 6 (PWA) ──→ Phase 7 (Testing)
 ```
 
 ## Definition of Done (Every Phase)

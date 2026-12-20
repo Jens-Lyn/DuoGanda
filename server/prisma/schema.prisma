@@ -7,11 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  LEARNER
-  ADMIN
-}
-
 enum LessonType {
   STANDARD
   UNIT_TEST
@@ -22,38 +17,10 @@ enum ExerciseType {
   MULTIPLE_CHOICE
   TRANSLATE_TO_LUGANDA
   TRANSLATE_TO_ENGLISH
-  LISTENING
   MATCHING
   FILL_BLANK
   FLASHCARD
-}
-
-model User {
-  id            String   @id @default(cuid())
-  email         String   @unique
-  passwordHash  String
-  displayName   String
-  avatarEmoji   String   @default("😀")
-  dailyGoalXp   Int      @default(20)
-  soundEnabled  Boolean  @default(true)
-  role          Role     @default(LEARNER)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-
-  progress          UserProgress[]
-  wordProgress      UserWord[]
-  exerciseAttempts  UserExercise[]
-  streak            Streak?
-}
-
-model Streak {
-  id              String    @id @default(cuid())
-  userId          String    @unique
-  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  currentStreak   Int       @default(0)
-  longestStreak   Int       @default(0)
-  lastPracticeDate DateTime?
-  totalXp         Int       @default(0)
+  NOUN_CLASS_AGREEMENT
 }
 
 model Unit {
@@ -63,7 +30,7 @@ model Unit {
   slug        String   @unique
   order       Int
   iconEmoji   String   @default("📚")
-  colorHex    String   @default("#4CAF50")
+  colorHex    String   @default("#D90000")
   createdAt   DateTime @default(now())
 
   lessons     Lesson[]
@@ -94,7 +61,8 @@ model Word {
   english         String
   partOfSpeech    String?
   nounClass       String?
-  audioUrl        String?
+  pluralForm      String?
+  verbStem        String?
   exampleSentence String?
   createdAt       DateTime @default(now())
 
@@ -136,45 +104,44 @@ model ExerciseOption {
 
 model UserProgress {
   id          String    @id @default(cuid())
-  userId      String
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   unitId      String
   unit        Unit      @relation(fields: [unitId], references: [id], onDelete: Cascade)
-  lessonId    String?
+  lessonId    String?   @unique
   lesson      Lesson?   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   completed   Boolean   @default(false)
   score       Int?
   xpEarned    Int       @default(0)
   completedAt DateTime?
   createdAt   DateTime  @default(now())
-
-  @@unique([userId, lessonId])
 }
 
 model UserWord {
-  id            String    @id @default(cuid())
-  userId        String
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  wordId        String
-  word          Word      @relation(fields: [wordId], references: [id], onDelete: Cascade)
-  strength      Int       @default(0)
-  lastReviewed  DateTime?
-  nextReview    DateTime?
-  reviewCount   Int       @default(0)
-  correctCount  Int       @default(0)
-  incorrectCount Int      @default(0)
-  createdAt     DateTime  @default(now())
-
-  @@unique([userId, wordId])
+  id             String    @id @default(cuid())
+  wordId         String    @unique
+  word           Word      @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  strength       Int       @default(0)
+  lastReviewed   DateTime?
+  nextReview     DateTime?
+  reviewCount    Int       @default(0)
+  correctCount   Int       @default(0)
+  incorrectCount Int       @default(0)
+  createdAt      DateTime  @default(now())
 }
 
 model UserExercise {
   id         String   @id @default(cuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   exerciseId String
   exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
   isCorrect  Boolean
   response   String?
   createdAt  DateTime @default(now())
+}
+
+model Streak {
+  id               String    @id @default(cuid())
+  currentStreak    Int       @default(0)
+  longestStreak    Int       @default(0)
+  lastPracticeDate DateTime?
+  totalXp          Int       @default(0)
+  dailyGoalXp      Int       @default(20)
 }
