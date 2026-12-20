@@ -63,3 +63,47 @@ export interface PaginatedResponse<T> {
   page: number
   hasMore: boolean
 }
+
+export interface ExerciseOption {
+  id: string
+  text: string
+  order: number
+  pairId: string | null
+  matchSide: string | null
+}
+
+export interface Exercise {
+  id: string
+  lessonId: string
+  type: ExerciseType
+  prompt: string
+  order: number
+  options: ExerciseOption[]
+}
+
+export interface LessonWithExercises extends Lesson {
+  exercises: Exercise[]
+}
+
+export interface AttemptResult {
+  correct: boolean
+  correctAnswer: string | null
+  heartsRemaining: number
+}
+
+export interface LessonCompleteResult {
+  xpEarned: number
+  totalXp: number
+  currentStreak: number
+  heartsRemaining: number
+  score: number
+}
+
+export interface UserState {
+  totalXp: number
+  currentStreak: number
+  longestStreak: number
+  hearts: number
+  maxHearts: number
+  dailyGoalXp: number
+}

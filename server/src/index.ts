@@ -2,6 +2,8 @@ import cors from 'cors'
 
 import express from 'express'
 
+import { lessonsRouter, exercisesRouter } from './routes/lessons'
+import { stateRouter } from './routes/state'
 import { unitsRouter } from './routes/units'
 
 const app = express()
@@ -16,6 +18,9 @@ app.get('/api/v1/health', (_req, res) => {
 })
 
 app.use('/api/v1/units', unitsRouter)
+app.use('/api/v1/lessons', lessonsRouter)
+app.use('/api/v1/exercises', exercisesRouter)
+app.use('/api/v1/state', stateRouter)
 
 app.listen(PORT, () => {
   console.log(`DuoGanda server listening on http://localhost:${PORT}`)

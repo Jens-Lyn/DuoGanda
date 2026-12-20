@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "ExerciseOption" ADD COLUMN     "matchSide" TEXT,
+ADD COLUMN     "pairId" TEXT;
+
+-- AlterTable
+ALTER TABLE "Streak" ADD COLUMN     "hearts" INTEGER NOT NULL DEFAULT 5,
+ADD COLUMN     "heartsUpdatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ADD COLUMN     "maxHearts" INTEGER NOT NULL DEFAULT 5;

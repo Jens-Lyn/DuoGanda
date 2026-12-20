@@ -100,6 +100,8 @@ model ExerciseOption {
   text       String
   isCorrect  Boolean  @default(false)
   order      Int
+  pairId     String?
+  matchSide  String?
 }
 
 model UserProgress {
@@ -144,4 +146,7 @@ model Streak {
   lastPracticeDate DateTime?
   totalXp          Int       @default(0)
   dailyGoalXp      Int       @default(20)
+  hearts           Int       @default(5)
+  maxHearts        Int       @default(5)
+  heartsUpdatedAt  DateTime  @default(now())
 }
