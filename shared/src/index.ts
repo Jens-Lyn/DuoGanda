@@ -122,3 +122,42 @@ export interface UserState {
   wordsLearned: number
   lessonsCompleted: number
 }
+
+export interface ReviewWord {
+  id: string
+  wordId: string
+  luganda: string
+  english: string
+  partOfSpeech: string | null
+  nounClass: string | null
+  pluralForm: string | null
+  exampleSentence: string | null
+  strength: number
+  strengthLabel: string
+  lastReviewed: string | null
+  nextReview: string | null
+  reviewCount: number
+  correctCount: number
+  incorrectCount: number
+  unitTitle: string
+  unitColorHex: string
+}
+
+export interface ReviewStats {
+  totalWords: number
+  dueCount: number
+  masteredCount: number
+  averageStrength: number
+  units: {
+    unitId: string
+    unitTitle: string
+    unitColorHex: string
+    words: ReviewWord[]
+  }[]
+}
+
+export interface ReviewResult {
+  newStrength: number
+  strengthLabel: string
+  nextReview: string
+}

@@ -3,6 +3,7 @@ import { PrismaClient } from '@prisma/client'
 import { Router } from 'express'
 
 import { getLevel, getLevelUp } from '../../../shared/src/levels'
+import { calculateStrength, getNextReviewDate } from '../../../shared/src/srs'
 
 import { getStateWithRegen, hasHearts, loseHeart } from '../lib/hearts'
 
@@ -165,22 +166,30 @@ exercisesRouter.post('/:id/attempt', async (req, res) => {
     })
 
     // Update SRS for linked words
+    const now = new Date()
     for (const ew of exercise.words) {
+      const existing = await prisma.userWord.findUnique({
+        where: { wordId: ew.wordId },
+      })
+      const currentStrength = existing?.strength ?? 0
+      const newStrength = calculateStrength(currentStrength, isCorrect)
+      const nextReview = getNextReviewDate(newStrength, now)
+
       await prisma.userWord.upsert({
         where: { wordId: ew.wordId },
         update: {
-          strength: isCorrect
-            ? { increment: 1 }
-            : { decrement: 1 },
-          lastReviewed: new Date(),
+          strength: newStrength,
+          lastReviewed: now,
+          nextReview,
           reviewCount: { increment: 1 },
           correctCount: isCorrect ? { increment: 1 } : undefined,
           incorrectCount: !isCorrect ? { increment: 1 } : undefined,
         },
         create: {
           wordId: ew.wordId,
-          strength: isCorrect ? 1 : 0,
-          lastReviewed: new Date(),
+          strength: newStrength,
+          lastReviewed: now,
+          nextReview,
           reviewCount: 1,
           correctCount: isCorrect ? 1 : 0,
           incorrectCount: isCorrect ? 0 : 1,
