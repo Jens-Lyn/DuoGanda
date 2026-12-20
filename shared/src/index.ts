@@ -161,3 +161,36 @@ export interface ReviewResult {
   strengthLabel: string
   nextReview: string
 }
+
+export interface PhrasebookWord {
+  id: string
+  luganda: string
+  english: string
+  partOfSpeech: string | null
+  nounClass: string | null
+  pluralForm: string | null
+  verbStem: string | null
+  exampleSentence: string | null
+  strength: number
+  strengthLabel: string
+  reviewCount: number
+  correctCount: number
+  incorrectCount: number
+  unitTitle: string
+  unitColorHex: string
+  unitSlug: string
+}
+
+export interface PhrasebookResponse {
+  words: PhrasebookWord[]
+  total: number
+  page: number
+  limit: number
+  hasMore: boolean
+}
+
+export interface UnitFilter {
+  slug: string
+  title: string
+  colorHex: string
+}

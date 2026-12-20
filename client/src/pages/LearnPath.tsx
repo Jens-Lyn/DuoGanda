@@ -183,7 +183,10 @@ function LearnPath() {
             <span className="text-xl">🔄</span>
             <span className="text-xs">Review</span>
           </button>
-          <button className="flex flex-col items-center gap-0.5 px-4 py-1 text-uganda-grey">
+          <button
+            onClick={() => navigate('/words')}
+            className="flex flex-col items-center gap-0.5 px-4 py-1 text-uganda-grey"
+          >
             <span className="text-xl">📖</span>
             <span className="text-xs">Words</span>
           </button>

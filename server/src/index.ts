@@ -6,6 +6,7 @@ import { lessonsRouter, exercisesRouter } from './routes/lessons'
 import { reviewRouter } from './routes/review'
 import { stateRouter } from './routes/state'
 import { unitsRouter } from './routes/units'
+import { wordsRouter } from './routes/words'
 
 const app = express()
 const PORT = process.env.PORT ?? 3001
@@ -23,6 +24,7 @@ app.use('/api/v1/lessons', lessonsRouter)
 app.use('/api/v1/exercises', exercisesRouter)
 app.use('/api/v1/state', stateRouter)
 app.use('/api/v1/review', reviewRouter)
+app.use('/api/v1/words', wordsRouter)
 
 app.listen(PORT, () => {
   console.log(`DuoGanda server listening on http://localhost:${PORT}`)
