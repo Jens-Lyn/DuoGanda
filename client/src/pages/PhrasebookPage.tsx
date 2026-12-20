@@ -10,6 +10,7 @@ import type {
 import { fetchApi } from '../lib/api'
 
 import { WordCard } from '../components/WordCard'
+import { PhrasebookSkeleton } from '../components/Skeleton'
 
 const STRENGTH_FILTERS = [
   { value: '', label: 'All levels' },
@@ -153,9 +154,7 @@ export default function PhrasebookPage() {
 
         {/* Word list */}
         {loading ? (
-          <div className="py-8 text-center">
-            <p className="text-uganda-grey">Loading...</p>
-          </div>
+          <PhrasebookSkeleton />
         ) : error ? (
           <div className="rounded-2xl border-2 border-uganda-red p-6 text-center">
             <p className="mb-2 font-bold text-uganda-red">Error</p>

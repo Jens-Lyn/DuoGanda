@@ -7,6 +7,7 @@ import type { UserState } from '@shared/index'
 import { fetchApi } from '../lib/api'
 
 import { DailyGoalRing } from '../components/DailyGoalRing'
+import { ProfileSkeleton } from '../components/Skeleton'
 
 const AVATAR_OPTIONS = ['😀', '😎', '🦁', '🦜', '🌍', '📚', '🎯', '🔥', '⭐', '🎓']
 
@@ -76,8 +77,16 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-uganda-white">
-        <p className="text-uganda-grey">Loading profile...</p>
+      <div className="min-h-screen bg-uganda-white">
+        <header className="sticky top-0 z-10 border-b-2 border-uganda-black bg-uganda-white px-4 py-3">
+          <div className="mx-auto flex max-w-2xl items-center gap-3">
+            <button onClick={() => navigate('/')} className="text-2xl text-uganda-grey">
+              ←
+            </button>
+            <h1 className="text-xl font-bold text-uganda-black">Profile</h1>
+          </div>
+        </header>
+        <ProfileSkeleton />
       </div>
     )
   }

@@ -8,6 +8,7 @@ import { fetchApi } from '../lib/api'
 
 import { LessonNode } from '../components/LessonNode'
 import { DailyGoalRing } from '../components/DailyGoalRing'
+import { LearnPathSkeleton } from '../components/Skeleton'
 
 function LearnPath() {
   const navigate = useNavigate()
@@ -30,18 +31,7 @@ function LearnPath() {
   }, [])
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-uganda-white">
-        <div className="text-center">
-          <div className="mb-4 flex justify-center gap-1">
-            <div className="h-3 w-12 animate-pulse rounded-full bg-uganda-black" />
-            <div className="h-3 w-12 animate-pulse rounded-full bg-uganda-yellow" />
-            <div className="h-3 w-12 animate-pulse rounded-full bg-uganda-red" />
-          </div>
-          <p className="text-uganda-grey">Loading your path...</p>
-        </div>
-      </div>
-    )
+    return <LearnPathSkeleton />
   }
 
   if (error) {
