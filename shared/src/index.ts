@@ -40,6 +40,18 @@ export interface Lesson {
   lessonType: LessonType
 }
 
+export interface LessonWithProgress extends Lesson {
+  completed: boolean
+  score: number | null
+  locked: boolean
+}
+
+export interface UnitWithProgress extends Unit {
+  lessons: LessonWithProgress[]
+  totalLessons: number
+  completedLessons: number
+}
+
 export interface ApiResponse<T> {
   data: T
   error?: string
