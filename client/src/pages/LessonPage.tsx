@@ -19,6 +19,8 @@ import {
   NounClassExercise,
   TranslationExercise,
 } from '../components/exercises/ExerciseTypes'
+import { XpCounter } from '../components/XpCounter'
+import { LevelUpOverlay } from '../components/LevelUpOverlay'
 
 interface LessonData {
   lesson: Lesson & { unit: { title: string; colorHex: string } }
@@ -45,6 +47,7 @@ export default function LessonPage() {
   const [lastResult, setLastResult] = useState<AttemptResult | null>(null)
   const [correctCount, setCorrectCount] = useState(0)
   const [completeResult, setCompleteResult] = useState<LessonCompleteResult | null>(null)
+  const [showLevelUp, setShowLevelUp] = useState(false)
 
   useEffect(() => {
     if (!slug) return
@@ -102,6 +105,7 @@ export default function LessonPage() {
           },
         )
         setCompleteResult(result)
+        if (result.leveledUp) setShowLevelUp(true)
         setPhase('complete')
       } catch (e) {
         setError((e as Error).message)
@@ -169,13 +173,23 @@ export default function LessonPage() {
   if (phase === 'complete' && completeResult) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-uganda-white p-4">
+        {showLevelUp && completeResult.newLevel && completeResult.newLevelTitle && (
+          <LevelUpOverlay
+            level={completeResult.newLevel}
+            title={completeResult.newLevelTitle}
+            titleEnglish=""
+            onDismiss={() => setShowLevelUp(false)}
+          />
+        )}
         <div className="w-full max-w-md text-center">
           <p className="mb-4 text-6xl">🎉</p>
           <h2 className="mb-6 text-2xl font-bold text-uganda-black">Lesson Complete!</h2>
 
           <div className="mb-6 flex justify-center gap-4">
             <div className="rounded-2xl border-2 border-uganda-yellow bg-uganda-white p-4">
-              <p className="text-2xl font-bold text-uganda-yellow">+{completeResult.xpEarned}</p>
+              <p className="text-2xl font-bold text-uganda-yellow">
+                <XpCounter target={completeResult.xpEarned} className="text-uganda-yellow" />
+              </p>
               <p className="text-xs text-uganda-grey">XP earned</p>
             </div>
             <div className="rounded-2xl border-2 border-uganda-black bg-uganda-white p-4">

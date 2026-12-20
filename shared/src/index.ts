@@ -97,6 +97,9 @@ export interface LessonCompleteResult {
   currentStreak: number
   heartsRemaining: number
   score: number
+  leveledUp: boolean
+  newLevel: number | null
+  newLevelTitle: string | null
 }
 
 export interface UserState {
@@ -106,4 +109,16 @@ export interface UserState {
   hearts: number
   maxHearts: number
   dailyGoalXp: number
+  xpToday: number
+  dailyGoalProgress: number
+  level: number
+  levelTitle: string
+  levelTitleEnglish: string
+  levelProgress: number
+  xpIntoLevel: number
+  xpForNextLevel: number
+  avatarEmoji: string
+  displayName: string
+  wordsLearned: number
+  lessonsCompleted: number
 }

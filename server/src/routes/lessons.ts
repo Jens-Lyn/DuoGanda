@@ -2,6 +2,8 @@ import { PrismaClient } from '@prisma/client'
 
 import { Router } from 'express'
 
+import { getLevel, getLevelUp } from '../../../shared/src/levels'
+
 import { getStateWithRegen, hasHearts, loseHeart } from '../lib/hearts'
 
 const prisma = new PrismaClient()
@@ -281,6 +283,9 @@ lessonsRouter.post('/:slug/complete', async (req, res) => {
       },
     })
 
+    const levelUp = getLevelUp(state.totalXp, updatedStreak.totalXp)
+    const newLevelInfo = levelUp.leveledUp ? getLevel(updatedStreak.totalXp) : null
+
     res.json({
       data: {
         xpEarned,
@@ -288,6 +293,9 @@ lessonsRouter.post('/:slug/complete', async (req, res) => {
         currentStreak: updatedStreak.currentStreak,
         heartsRemaining: updatedStreak.hearts,
         score,
+        leveledUp: levelUp.leveledUp,
+        newLevel: newLevelInfo?.level ?? null,
+        newLevelTitle: newLevelInfo?.title ?? null,
       },
     })
   } catch (error) {

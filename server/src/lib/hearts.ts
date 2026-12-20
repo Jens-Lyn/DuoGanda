@@ -11,6 +11,8 @@ export interface HeartsState {
   currentStreak: number
   longestStreak: number
   dailyGoalXp: number
+  avatarEmoji: string
+  displayName: string
 }
 
 export async function getStateWithRegen(): Promise<HeartsState> {
@@ -41,6 +43,8 @@ export async function getStateWithRegen(): Promise<HeartsState> {
       currentStreak: updated.currentStreak,
       longestStreak: updated.longestStreak,
       dailyGoalXp: updated.dailyGoalXp,
+      avatarEmoji: updated.avatarEmoji,
+      displayName: updated.displayName,
     }
   }
 
@@ -51,6 +55,8 @@ export async function getStateWithRegen(): Promise<HeartsState> {
     currentStreak: streak.currentStreak,
     longestStreak: streak.longestStreak,
     dailyGoalXp: streak.dailyGoalXp,
+    avatarEmoji: streak.avatarEmoji,
+    displayName: streak.displayName,
   }
 }
 
