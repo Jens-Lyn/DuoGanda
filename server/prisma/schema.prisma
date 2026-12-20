@@ -149,4 +149,6 @@ model Streak {
   hearts           Int       @default(5)
   maxHearts        Int       @default(5)
   heartsUpdatedAt  DateTime  @default(now())
+  avatarEmoji      String    @default("😀")
+  displayName      String    @default("Learner")
 }

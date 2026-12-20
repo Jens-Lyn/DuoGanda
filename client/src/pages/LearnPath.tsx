@@ -7,6 +7,7 @@ import type { UnitWithProgress, UserState } from '@shared/index'
 import { fetchApi } from '../lib/api'
 
 import { LessonNode } from '../components/LessonNode'
+import { DailyGoalRing } from '../components/DailyGoalRing'
 
 function LearnPath() {
   const navigate = useNavigate()
@@ -72,9 +73,11 @@ function LearnPath() {
               <span>🔥</span>
               <span className="font-bold">{userState?.currentStreak ?? 0}</span>
             </span>
-            <span className="flex items-center gap-1 text-uganda-black">
-              <span className="text-uganda-yellow">★</span>
-              <span className="font-bold">{userState?.totalXp ?? 0} XP</span>
+            <span className="flex items-center gap-1 rounded-full bg-uganda-black px-2 py-0.5">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-uganda-yellow text-[10px] font-bold text-uganda-black">
+                {userState?.level ?? 1}
+              </span>
+              <span className="font-bold text-uganda-yellow">{userState?.totalXp ?? 0} XP</span>
             </span>
             <span className="flex items-center gap-0.5">
               {Array.from({ length: userState?.maxHearts ?? 5 }).map((_, i) => (
@@ -83,6 +86,14 @@ function LearnPath() {
                 </span>
               ))}
             </span>
+            {userState && (
+              <DailyGoalRing
+                progress={userState.dailyGoalProgress}
+                xpToday={userState.xpToday}
+                goalXp={userState.dailyGoalXp}
+                size={36}
+              />
+            )}
           </div>
         </div>
       </header>
@@ -173,8 +184,11 @@ function LearnPath() {
             <span className="text-xl">📖</span>
             <span className="text-xs">Words</span>
           </button>
-          <button className="flex flex-col items-center gap-0.5 px-4 py-1 text-uganda-grey">
-            <span className="text-xl">👤</span>
+          <button
+            onClick={() => navigate('/profile')}
+            className="flex flex-col items-center gap-0.5 px-4 py-1 text-uganda-grey"
+          >
+            <span className="text-xl">{userState?.avatarEmoji ?? '👤'}</span>
             <span className="text-xs">Profile</span>
           </button>
         </div>
