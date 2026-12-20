@@ -1,19 +1,29 @@
 import { useEffect, useState } from 'react'
 
-import type { UnitWithProgress } from '@shared/index'
+import { useNavigate } from 'react-router-dom'
+
+import type { UnitWithProgress, UserState } from '@shared/index'
 
 import { fetchApi } from '../lib/api'
 
 import { LessonNode } from '../components/LessonNode'
 
 function LearnPath() {
+  const navigate = useNavigate()
   const [units, setUnits] = useState<UnitWithProgress[]>([])
+  const [userState, setUserState] = useState<UserState | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchApi<UnitWithProgress[]>('/units')
-      .then(setUnits)
+    Promise.all([
+      fetchApi<UnitWithProgress[]>('/units'),
+      fetchApi<UserState>('/state'),
+    ])
+      .then(([unitsData, stateData]) => {
+        setUnits(unitsData)
+        setUserState(stateData)
+      })
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false))
   }, [])
@@ -60,11 +70,18 @@ function LearnPath() {
           <div className="flex items-center gap-3 text-sm">
             <span className="flex items-center gap-1 text-uganda-black">
               <span>🔥</span>
-              <span className="font-bold">0</span>
+              <span className="font-bold">{userState?.currentStreak ?? 0}</span>
             </span>
             <span className="flex items-center gap-1 text-uganda-black">
               <span className="text-uganda-yellow">★</span>
-              <span className="font-bold">0 XP</span>
+              <span className="font-bold">{userState?.totalXp ?? 0} XP</span>
+            </span>
+            <span className="flex items-center gap-0.5">
+              {Array.from({ length: userState?.maxHearts ?? 5 }).map((_, i) => (
+                <span key={i} className="text-sm">
+                  {i < (userState?.hearts ?? 5) ? '❤️' : '🤍'}
+                </span>
+              ))}
             </span>
           </div>
         </div>
@@ -111,7 +128,13 @@ function LearnPath() {
             <div className="flex flex-col items-center gap-2 py-4">
               {unit.lessons.map((lesson, index) => (
                 <div key={lesson.id} className="flex flex-col items-center">
-                  <LessonNode lesson={lesson} />
+                  <div
+                    onClick={() => {
+                      if (!lesson.locked) navigate(`/lesson/${lesson.slug}`)
+                    }}
+                  >
+                    <LessonNode lesson={lesson} />
+                  </div>
                   {index < unit.lessons.length - 1 && (
                     <div
                       className={`h-8 w-1 ${
