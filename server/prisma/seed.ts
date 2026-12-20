@@ -295,6 +295,179 @@ async function main() {
 
   console.log(`✓ 8 exercises created for Lesson 1`)
 
+  // ─── Unit 2: Family (Ekyalo) ───
+  const unit2 = await prisma.unit.upsert({
+    where: { slug: 'family' },
+    update: {},
+    create: {
+      title: 'Family',
+      description: 'Learn words for family members and relationships',
+      slug: 'family',
+      order: 2,
+      iconEmoji: '👨‍👩‍👧',
+      colorHex: '#FCDC04',
+    },
+  })
+  console.log(`✓ Unit created: ${unit2.title}`)
+
+  const familyLesson = await prisma.lesson.upsert({
+    where: { slug: 'family-members' },
+    update: {},
+    create: {
+      unitId: unit2.id,
+      title: 'Family Members',
+      slug: 'family-members',
+      order: 1,
+      xpReward: 10,
+      lessonType: 'STANDARD',
+    },
+  })
+
+  const familyWords = [
+    { luganda: 'Taata', english: 'Father', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Baata', verbStem: null, exampleSentence: 'Taata wange omukugu.' },
+    { luganda: 'Maama', english: 'Mother', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Baama', verbStem: null, exampleSentence: 'Maama wange omukugu.' },
+    { luganda: 'Mwana', english: 'Child', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Baana', verbStem: null, exampleSentence: 'Omwana omulungi.' },
+    { luganda: 'Muganda', english: 'Sibling', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Baganda', verbStem: null, exampleSentence: 'Muganda wange.' },
+    { luganda: 'Jjaja', english: 'Grandparent', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Bajjaja', verbStem: null, exampleSentence: 'Jjaja wange omukulu.' },
+    { luganda: 'Ssenga', english: 'Paternal aunt', partOfSpeech: 'noun', nounClass: 'I', pluralForm: 'Bassenga', verbStem: null, exampleSentence: 'Ssenga wange.' },
+  ]
+
+  for (const w of familyWords) {
+    await prisma.word.upsert({
+      where: { id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}` },
+      update: {},
+      create: {
+        id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}`,
+        unitId: unit2.id,
+        luganda: w.luganda,
+        english: w.english,
+        partOfSpeech: w.partOfSpeech,
+        nounClass: w.nounClass,
+        pluralForm: w.pluralForm,
+        verbStem: w.verbStem,
+        exampleSentence: w.exampleSentence,
+      },
+    })
+  }
+  console.log(`✓ ${familyWords.length} family words created`)
+
+  // ─── Unit 3: Numbers (Okubala) ───
+  const unit3 = await prisma.unit.upsert({
+    where: { slug: 'numbers' },
+    update: {},
+    create: {
+      title: 'Numbers',
+      description: 'Learn to count in Luganda from 1 to 10',
+      slug: 'numbers',
+      order: 3,
+      iconEmoji: '🔢',
+      colorHex: '#000000',
+    },
+  })
+  console.log(`✓ Unit created: ${unit3.title}`)
+
+  const numbersLesson = await prisma.lesson.upsert({
+    where: { slug: 'counting-1-10' },
+    update: {},
+    create: {
+      unitId: unit3.id,
+      title: 'Counting 1-10',
+      slug: 'counting-1-10',
+      order: 1,
+      xpReward: 10,
+      lessonType: 'STANDARD',
+    },
+  })
+
+  const numberWords = [
+    { luganda: 'Emu', english: 'One (1)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Emu yekka.' },
+    { luganda: 'Biri', english: 'Two (2)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Biri bubiri.' },
+    { luganda: 'Ssatu', english: 'Three (3)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Ssatu ssatu.' },
+    { luganda: 'Nnya', english: 'Four (4)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Nnya nnya.' },
+    { luganda: 'Taano', english: 'Five (5)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Taano taano.' },
+    { luganda: 'Mukaga', english: 'Six (6)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: null },
+    { luganda: 'Musanvu', english: 'Seven (7)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: null },
+    { luganda: 'Munaana', english: 'Eight (8)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: null },
+    { luganda: 'Mwenda', english: 'Nine (9)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: null },
+    { luganda: 'Kumi', english: 'Ten (10)', partOfSpeech: 'number', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Kumi kumi.' },
+  ]
+
+  for (const w of numberWords) {
+    await prisma.word.upsert({
+      where: { id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}` },
+      update: {},
+      create: {
+        id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}`,
+        unitId: unit3.id,
+        luganda: w.luganda,
+        english: w.english,
+        partOfSpeech: w.partOfSpeech,
+        nounClass: w.nounClass,
+        pluralForm: w.pluralForm,
+        verbStem: w.verbStem,
+        exampleSentence: w.exampleSentence,
+      },
+    })
+  }
+  console.log(`✓ ${numberWords.length} number words created`)
+
+  // ─── Unit 4: Food & Drink (Emmere) ───
+  const unit4 = await prisma.unit.upsert({
+    where: { slug: 'food' },
+    update: {},
+    create: {
+      title: 'Food & Drink',
+      description: 'Learn words for food, drinks, and eating',
+      slug: 'food',
+      order: 4,
+      iconEmoji: '🍌',
+      colorHex: '#D90000',
+    },
+  })
+  console.log(`✓ Unit created: ${unit4.title}`)
+
+  const foodLesson = await prisma.lesson.upsert({
+    where: { slug: 'food-and-drink' },
+    update: {},
+    create: {
+      unitId: unit4.id,
+      title: 'Food & Drink',
+      slug: 'food-and-drink',
+      order: 1,
+      xpReward: 10,
+      lessonType: 'STANDARD',
+    },
+  })
+
+  const foodWords = [
+    { luganda: 'Emmere', english: 'Food', partOfSpeech: 'noun', nounClass: null, pluralForm: null, verbStem: null, exampleSentence: 'Emmere enungi.' },
+    { luganda: 'Maazi', english: 'Milk', partOfSpeech: 'noun', nounClass: 'V/VI', pluralForm: null, verbStem: null, exampleSentence: 'Nnywa maazi.' },
+    { luganda: 'Kaawa', english: 'Coffee', partOfSpeech: 'noun', nounClass: 'I', pluralForm: null, verbStem: null, exampleSentence: 'Nnywa kaawa.' },
+    { luganda: 'Caayi', english: 'Tea', partOfSpeech: 'noun', nounClass: 'I', pluralForm: null, verbStem: null, exampleSentence: 'Nnywa caayi.' },
+    { luganda: 'Matooke', english: 'Bananas (food)', partOfSpeech: 'noun', nounClass: 'V/VI', pluralForm: null, verbStem: null, exampleSentence: 'Ndya matooke.' },
+    { luganda: 'Okulya', english: 'To eat', partOfSpeech: 'verb', nounClass: null, pluralForm: null, verbStem: '-lya', exampleSentence: 'Ndikulya.' },
+    { luganda: 'Okunywa', english: 'To drink', partOfSpeech: 'verb', nounClass: null, pluralForm: null, verbStem: '-nywa', exampleSentence: 'Ndikunnywa.' },
+  ]
+
+  for (const w of foodWords) {
+    await prisma.word.upsert({
+      where: { id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}` },
+      update: {},
+      create: {
+        id: `word-${w.luganda.toLowerCase().replace(/\s+/g, '-')}`,
+        unitId: unit4.id,
+        luganda: w.luganda,
+        english: w.english,
+        partOfSpeech: w.partOfSpeech,
+        nounClass: w.nounClass,
+        pluralForm: w.pluralForm,
+        verbStem: w.verbStem,
+        exampleSentence: w.exampleSentence,
+      },
+    })
+  }
+  console.log(`✓ ${foodWords.length} food words created`)
+
   console.log('Seed complete!')
 }
 
